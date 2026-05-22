@@ -1,20 +1,21 @@
-import time
+import discord
+from discord.ext import commands
 
-meme_dict = {
-    "CRINGE": "Sesuatu yang sangat aneh atau memalukan",
-    "LOL": "Tanggapan umum terhadap sesuatu yang lucu",
-    "ROFL": "Tanggapan terhadap lelucon",
-    "AGGRO": "Menjadi agresif/marah",
-    "SHEESH": "Sedikit ketidaksetujuan"
-}
+intents = discord.Intents.default()
+intents.message_content = True
 
-while True:
-    word = input('Ketikan sebuah kata yang kamu tidak mengerti (HURUF KAPITAL): ')
-    if word in meme_dict.keys():
-        print(meme_dict[word])
-    elif word == "Kamus":
-        for i in range(len(meme_dict)):
-            print(list(meme_dict)[i])
-    else:
-        print('Maaf, tapi ini bukan di dalam list (OnO)')
-    time.sleep(3)
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'We have logged in as {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Hi! I am a bot {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+bot.run("TOKEN RAHASIA ADA DI SINI")
